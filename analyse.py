@@ -99,7 +99,11 @@ def main():
                 for mode in ("citywide","district"):
                     subset = [s for s in c if meta[s]["mode"]==mode]
                     u,v = [series(subset,k) for k in ("Fleet",name)]
-                    print(" ",mode,round(100*(u.mean()/v.mean()-1),2),interval(u-v,22,.05).round(5))
+                    # Identical paired rates leave the Welch degrees of freedom undefined.
+                    if np.array_equal(u, v):
+                        print(" ", mode, "0.0 (all paired rates identical; interval undefined)")
+                    else:
+                        print(" ", mode, round(100*(u.mean()/v.mean()-1),2), interval(u-v,22,.05).round(5))
 
     for name in ("ALNS","Budget64"):
         x,z = [series(ab,k) for k in ("Fleet",name)]
