@@ -1,6 +1,7 @@
 """Rebuild the three evaluation batches without writing into the reference or data directories."""
 import argparse
 import gzip
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -34,7 +35,8 @@ def compare(path, limit=None):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--jobs", type=int, default=4)
-    p.add_argument("--reference", default=os.environ.get("RCSR_REFERENCE"))
+    p.add_argument("--reference", type=Path, default=ROOT / "simulator",
+                   help="Optional path to an identical simulator snapshot (default: bundled copy)")
     m = p.add_mutually_exclusive_group(required=True)
     for name in ("smoke", "full", "structure"):
         m.add_argument("--" + name, action="store_true")
@@ -42,8 +44,18 @@ def main():
     opts = p.parse_args()
     if not __debug__ or opts.jobs < 1 or (opts.with_audits and not opts.full):
         p.error("Use positive jobs, normal Python assertions and --with-audits only with --full")
-    if not opts.reference or not (Path(opts.reference) / "experiments/simulator").is_dir():
-        p.error("Set --reference or RCSR_REFERENCE to the pinned simulator checkout described in README.md")
+    reference = opts.reference.resolve()
+    manifest = json.loads((ROOT / "engine/src/reference_manifest.json").read_bytes())
+    for name, expected in manifest["blobs"].items():
+        if not name.startswith("experiments/simulator/"):
+            continue
+        path = reference / name
+        if not path.is_file():
+            p.error(f"Missing simulator input: {path}")
+        data = path.read_bytes().replace(b"\r\n", b"\n")
+        header = f"blob {len(data)}\0".encode()
+        if hashlib.sha1(header + data).hexdigest() != expected:
+            p.error(f"Simulator input differs from the archived experiment: {path}")
     work = ROOT / "replays"
     work.mkdir(exist_ok=True)
     out = Path(tempfile.mkdtemp(prefix="run-", dir=work))
@@ -52,7 +64,7 @@ def main():
     results = engine / "results"
     results.mkdir()
     print("Output", out, flush=True)
-    env = dict(os.environ, RCSR_REFERENCE=str(Path(opts.reference).resolve()), Q_VAC="1", QUICK="1",
+    env = dict(os.environ, RCSR_REFERENCE=str(reference), Q_VAC="1", QUICK="1",
                OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1", MKL_NUM_THREADS="1", NUMBA_NUM_THREADS="1",
                NUMBA_CACHE_DIR=str(out / "cache"), PYTHONDONTWRITEBYTECODE="1", PYTHONIOENCODING="utf-8")
     def run(*args):

@@ -31,23 +31,21 @@ The offline check requires no simulator download. It checks the locked engine fi
 
 Throughput is averaged over mission-specific rates. The relative gain is 100 times the ratio of mean rates minus 100. Counts by release time use pooled completions. Late releases account for 2,058 of 2,124 and 2,060 of 2,141 additional deliveries. The planned two-comparison intervals for the relative gains are [4.57%, 8.91%] and [4.64%, 9.02%]. Their lower endpoints fall below 5%.
 
-## Replay from the pinned simulator
+## Replay the simulations
 
-Install the remaining dependencies and obtain the published simulator in a separate directory. The [upstream revision](https://github.com/hiiiyl/RCSR-RHCR/tree/046e98c34411e0ff864ccdfa29079e79ceafe3e8) supplies the urban network, simulator interfaces and map inputs. Use a fresh clone for the commands below. If a separate copy at this revision is already available, pass its path directly to `--reference`. The runner uses the reference as read-only input and sets a separate cache directory.
+The simulator, four urban grids and experiment code are included in this checkout. Install the dependencies in the active environment. The commands below use the [bundled simulator](simulator/) regardless of the current directory or any previous simulator environment setting. No other repository or data download is needed.
 
 ```sh
 python -m pip install -r requirements.txt
-git clone --no-checkout https://github.com/hiiiyl/RCSR-RHCR.git ../fso-simulator
-git -C ../fso-simulator checkout --detach 046e98c34411e0ff864ccdfa29079e79ceafe3e8
-python -B replay.py --reference ../fso-simulator --structure
-python -B replay.py --reference ../fso-simulator --smoke
-python -B replay.py --reference ../fso-simulator --full --jobs 4
+python -B replay.py --structure
+python -B replay.py --smoke
+python -B replay.py --full --jobs 4
 ```
 
 - `--structure` runs geometric, assignment and local score checks, including exhaustive enumeration on 2,000 synthetic configurations and 128 sampled urban configurations.
 - `--smoke` runs all 34 configurations across one seed from each of A, B and C (97000201, 98000201 and 99000201). Initial JIT compilation can take time.
 - `--full` rebuilds the 384 input records and runs every configuration. Set `--jobs` according to available CPU and memory. Start with one worker on a small machine.
-- To include order-by-order replays and sequential timing repeats, run `python -B replay.py --reference ../fso-simulator --full --with-audits --jobs 4` instead of the last command. It also compares regenerated service records to the archive. Timings depend on hardware, load and compilation state.
+- To include order-by-order replays and sequential timing repeats, run `python -B replay.py --full --with-audits --jobs 4` instead of the last command. It also compares regenerated service records to the archive. Timings depend on hardware, load and compilation state.
 
 Each invocation writes to a fresh `replays/run-*/engine/results/` directory. The runner validates non-timing result fields including command digests. A mismatch stops the run. The offline analysis always reads the fixed archive under `data/`. All simulation workers use one numerical thread. The runner sets QUICK=1 and Q_VAC=1.
 
@@ -66,7 +64,7 @@ The unique flat-file key is `(seed, method)`. Each seed is `base + 100*c + j`, w
 | `data/orders/{A,B}{0..7}.jsonl.gz` | Order releases and assignment histories for Fleet and the two ALNS budgets, 16 missions per file. Join by seed and order key. Null completion times indicate unfinished orders. |
 | `data/serial.json.gz` | Seven policies, eight A missions, 1,200 decision times in milliseconds per policy |
 | `engine/round3.json` | Final plan with source hashes. Earlier development and unsuccessful attempts are excluded from the reported samples. The plan was internal. |
-| `engine/src/reference_manifest.json` | Upstream revision and input blob checksums |
+| `engine/src/reference_manifest.json` | Source revision and checksums. The replay uses the 39 entries under `experiments/simulator/`. The eight other historical tape entries are unused. |
 
 The two ALNS configurations revise the current matching with 16 or 64 iterations. Both share the movement planner and quota. Flow and MCA replace assignment without the quota. PIBT and Hindrance replace local move preferences under the common separation rule. The test imposes no shared time limit.
 
@@ -84,9 +82,11 @@ The two ALNS configurations revise the current matching with 16 or 64 iterations
 
 The simulation entry points are `engine/batch.py` and `engine/context_arms.py`. Assignment variants inherit from the dispatcher in `engine/city_policy.py`. See `engine/initial.py`, `engine/frontier.py` and `engine/recovery.py` for joint departures and matching values. Movement scoring and accelerated implementations are under `engine/paper_motion.py`, `engine/quick_motion.py` and `engine/src/`. Historical protocol files in the engine are retained for exact source verification. Use the root commands for the final batches.
 
+The runner verifies all 35 simulator modules and four map inputs before each replay. See the [source and licence notes](simulator/README.md) for the input provenance. The original locked engine files retain their historical descriptions of external paths. The runner supplies the bundled path automatically.
+
 ## 中文复现说明
 
 1. 推荐使用 Python 3.10.11。按上面的命令创建并激活虚拟环境。仅复核归档结果时，安装指定版本的 NumPy 和 SciPy，运行 `python -B analyse.py`。脚本会校验 384 个种子、4,352 条运行记录、逐单明细及独立计时，并复算主对照、分组和消融结果。
 2. 查看逐种子数据可直接打开 [per_seed.csv](data/per_seed.csv)。用种子和方法名联合定位单条记录。A、B 各含 128 个种子，每个种子运行 7 种策略。C 含 128 个独立种子，每个种子运行 20 种配置。计时重复不计入上述总数。
-3. 重跑仿真需安装 `requirements.txt` 的全部依赖，按上文固定版本准备单独的上游模拟器目录。用 `--reference` 指定该目录。先执行 `--structure` 和 `--smoke`，再执行 `--full --jobs 4`。如需同时重做逐单审计与串行计时，在完整复现命令中加入 `--with-audits`。
-4. 新结果写入独立的 `replays/` 子目录。脚本逐项核对非计时字段。实际耗时会随硬件和系统负载变化。若校验失败，请检查上游提交、依赖版本及文件换行符，保留断言并查阅首次报错的种子与方法。
+3. 重跑仿真需安装 `requirements.txt` 的全部依赖，模拟器和四幅城市栅格均已随仓库提供，无需另行下载。依次运行 `python -B replay.py --structure`、`python -B replay.py --smoke` 和 `python -B replay.py --full --jobs 4`。如需同时重做逐单审计与串行计时，在完整复现命令中加入 `--with-audits`。
+4. 新结果写入独立的 `replays/` 子目录。脚本逐项核对非计时字段。实际耗时会随硬件和系统负载变化。若校验失败，请检查仓库内模拟器文件的完整性、依赖版本及文件换行符，保留断言并查阅首次报错的种子与方法。
