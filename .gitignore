@@ -16,3 +16,6 @@ reference/
 *.png
 *.jpg
 *.svg
+/trc_runs/
+/mechanism_review/runs/
+!/replication/evidence.zip
