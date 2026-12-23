@@ -1,1 +1,1 @@
-"""Independent revision layer. The previous worktree is read-only."""
+"""Integer service targets and joint pickup-time comparator."""

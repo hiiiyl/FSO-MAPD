@@ -1,109 +1,4 @@
 {
-  "B01": {
-    "arms": [
-      "On@I",
-      "Indep@I",
-      "Off@I",
-      "Static@I",
-      "Budget64@I",
-      "FlowQuota@I",
-      "Fleet@J",
-      "Ponly@I",
-      "Gonly@I",
-      "OnNoVol@I",
-      "OffNoVol@I",
-      "NoBonus@I",
-      "NoCredit@I",
-      "NoLaunch@I",
-      "NoEnd@I",
-      "NoStart@I",
-      "NoRenew@I",
-      "NoRent@I",
-      "NoAccess@I",
-      "FlowFree@I",
-      "FLocal@I"
-    ],
-    "created": "2026-12-22T18:16:21.406620+08:00",
-    "draws": 20000,
-    "extra": "FlowNative@I for each map, rep 0, load 1.20",
-    "inference": "Two loads averaged before paired, map-stratified resampling. Equal map weight. Bonferroni percentile family. Positive = lower backlog of focus policy.",
-    "init_n": 24,
-    "inputs": 32,
-    "key": "B01",
-    "levels": [
-      "1.00",
-      "1.20"
-    ],
-    "manifest": "c6453bdeb170aa9ef34fe09f21e09405c2d5ab98e22e50a355ccac6e40337c88",
-    "maps": [
-      "M0",
-      "M1",
-      "M2",
-      "M3"
-    ],
-    "ns": "DEV-R2-B01",
-    "objective": "exploratory channels, motion choice, external adaptation and MDE",
-    "original": "9cd7673e7d0526293ba51048a29773d8f2c586c049b0902108c2c935fa7d9d0a",
-    "original_H": 720,
-    "parent": "fd179ec",
-    "plan": "panels",
-    "primary": [],
-    "primary_window": "[H/4,3H/4) after all step events",
-    "random_seed": 20261222,
-    "reps": 4,
-    "response": "All observable releases through H-30, observed inclusive at 30. Also terminal service on all released.",
-    "safety": "zero debit, separation >=0.75 including independent move/hover combinations",
-    "seeds": "75f0c1636a65b6009947b40326659ee0b99b3d7de6a1621ba9017647b2cf84d7",
-    "star": 0.4622222222222222,
-    "stop": "fixed panel, require all cells, no outcome-based extension or removals",
-    "total": 676
-  },
-  "B02": {
-    "arms": [
-      "On@I",
-      "Rolling@I",
-      "FlowQuota@I"
-    ],
-    "created": "2026-12-22T18:24:17.541693+08:00",
-    "draws": 20000,
-    "inference": "Two loads averaged before paired, map-stratified resampling. Equal map weight. Bonferroni percentile family. Positive = lower backlog of focus policy.",
-    "init_n": 24,
-    "inputs": 8,
-    "key": "B02",
-    "levels": [
-      "1.00",
-      "1.20"
-    ],
-    "manifest": "3ca5951572bea3aca7343b6f04d3711872cf8409bfdbbbf08f0b129dab328ff3",
-    "maps": [
-      "M0",
-      "M1",
-      "M2",
-      "M3"
-    ],
-    "ns": "DEV-R2-B02",
-    "objective": "independent recourse baseline feasibility and timing",
-    "original": "9cd7673e7d0526293ba51048a29773d8f2c586c049b0902108c2c935fa7d9d0a",
-    "original_H": 720,
-    "other": [
-      "panels"
-    ],
-    "parent": "fd179ec",
-    "plan": "bextra",
-    "plugins": [
-      "rolling"
-    ],
-    "primary": [],
-    "primary_window": "[H/4,3H/4) after all step events",
-    "random_seed": 20261222,
-    "reps": 1,
-    "response": "All observable releases through H-30, observed inclusive at 30. Also terminal service on all released.",
-    "safety": "zero debit, separation >=0.75 including independent move/hover combinations",
-    "seeds": "25244094ed0c911a7610f7e5616d1cc92e1b89db2fd2ada2feda76e603b8d32e",
-    "star": 0.4622222222222222,
-    "stop": "fixed panel, require all cells, no outcome-based extension or removals",
-    "total": 24
-  },
   "C01": {
     "arms": [
       "On@I",
@@ -115,10 +10,7 @@
       "Fleet@J",
       "Rolling@I"
     ],
-    "created": "2026-12-22T18:28:31.600149+08:00",
-    "design": "C standard seven arms, plus two-stage baseline (one extra arm per tape). No new tuning, common I for all but the historic bridge.",
     "draws": 20000,
-    "inference": "Two loads averaged before paired, map-stratified resampling. Equal map weight. Bonferroni percentile family. Positive = lower backlog of focus policy.",
     "init_n": 24,
     "inputs": 128,
     "key": "C01",
@@ -126,7 +18,6 @@
       "1.00",
       "1.20"
     ],
-    "manifest": "5c4f4e5ab980859ab36b96b23d648318b02a445db1323e6a3e090f605f135b1b",
     "maps": [
       "M0",
       "M1",
@@ -134,18 +25,10 @@
       "M3"
     ],
     "ns": "CONF-R2-C01",
-    "objective": "isolate competition, both opportunity terms, and quota-adapted Flow. Secondary: exact pricing, reference allocator, original motion and independent reoptimization.",
-    "original": "9cd7673e7d0526293ba51048a29773d8f2c586c049b0902108c2c935fa7d9d0a",
-    "original_H": 720,
-    "other": [
-      "panels"
-    ],
-    "parent": "fd179ec",
     "plan": "confirm",
     "plugins": [
       "rolling"
     ],
-    "precision": "Pilot SD by map uses four B01 replications. Fixed 16 per map. Effects smaller than the estimated MDE may be unresolved. No equivalence claim.",
     "primary": [
       [
         "On@I",
@@ -163,726 +46,8 @@
     "primary_window": "[H/4,3H/4) after all step events",
     "random_seed": 20261222,
     "reps": 16,
-    "response": "All observable releases through H-30, observed inclusive at 30. Also terminal service on all released.",
-    "safety": "zero debit, separation >=0.75 including independent move/hover combinations",
-    "secondary": [
-      [
-        "On@I",
-        "Static@I"
-      ],
-      [
-        "On@I",
-        "Budget64@I"
-      ],
-      [
-        "On@I",
-        "Fleet@J"
-      ],
-      [
-        "On@I",
-        "Rolling@I"
-      ],
-      [
-        "Rolling@I",
-        "FlowQuota@I"
-      ]
-    ],
-    "seeds": "d1973de2bb2484d6b1aabfaa1edf9d885f7bf34fb51271181428fdb507d6ad2b",
     "star": 0.4622222222222222,
-    "stop": "fixed panel, require all cells, no outcome-based extension or removals",
     "total": 1024
-  },
-  "D01": {
-    "arms": [
-      "Area@I",
-      "AreaFree@I",
-      "AreaLoss@I",
-      "Area30@I",
-      "AreaStatic@I",
-      "AreaOff@I",
-      "AreaIndep@I",
-      "AreaSingle@I",
-      "AreaSoft@I",
-      "On@I",
-      "PoolBase@I",
-      "PoolJoint@I",
-      "Ponly@I",
-      "Budget64@I",
-      "FLocal@I"
-    ],
-    "created": "2026-12-22T18:34:07.579450+08:00",
-    "draws": 20000,
-    "inference": "Two loads averaged before paired, map-stratified resampling. Equal map weight. Bonferroni percentile family. Positive = lower backlog of focus policy.",
-    "init_n": 24,
-    "inputs": 16,
-    "key": "D01",
-    "levels": [
-      "1.00",
-      "1.20"
-    ],
-    "manifest": "a5bbd3ed957ad726f87b73df1a551072ce42cffaa88514eb20aea09f85a60d6d",
-    "maps": [
-      "M0",
-      "M1",
-      "M2",
-      "M3"
-    ],
-    "ns": "DEV-R2-D01",
-    "objective": "same search joint correction, survival, service trade-off and common time intervals",
-    "original": "9cd7673e7d0526293ba51048a29773d8f2c586c049b0902108c2c935fa7d9d0a",
-    "original_H": 720,
-    "other": [
-      "batchvalue",
-      "survive",
-      "panels"
-    ],
-    "parent": "fd179ec",
-    "plan": "dev1",
-    "plugins": [
-      "temporal"
-    ],
-    "primary": [],
-    "primary_window": "[H/4,3H/4) after all step events",
-    "random_seed": 20261222,
-    "reps": 2,
-    "response": "All observable releases through H-30, observed inclusive at 30. Also terminal service on all released.",
-    "safety": "zero debit, separation >=0.75 including independent move/hover combinations",
-    "seeds": "94ea10bc29a4f3b76cf7873b4e494d2e4a0810deaa53e44408669872210ea5ab",
-    "star": 0.4622222222222222,
-    "stop": "fixed panel, require all cells, no outcome-based extension or removals",
-    "total": 240
-  },
-  "D02": {
-    "arms": [
-      "Reserve@Gate",
-      "NoReserve@Gate",
-      "Unshared@Gate",
-      "Separate@Gate",
-      "Inherited@Gate",
-      "Access@Gate",
-      "NoTime@Gate",
-      "RiskAll@Gate",
-      "FreeService@Gate",
-      "StrongService@Gate",
-      "On@Gate",
-      "Ponly@Gate",
-      "Budget64@Gate",
-      "FLocal@Gate",
-      "Reserve@I",
-      "Ponly@I",
-      "Budget64@I",
-      "FLocal@I"
-    ],
-    "created": "2026-12-22T18:44:07.172100+08:00",
-    "custom": "lanes",
-    "draws": 20000,
-    "inference": "Two loads averaged before paired, map-stratified resampling. Equal map weight. Bonferroni percentile family. Positive = lower backlog of focus policy.",
-    "init_n": 24,
-    "inputs": 24,
-    "key": "D02",
-    "levels": [
-      "1.00",
-      "1.20"
-    ],
-    "manifest": "56f793c0640a00d6c8e6888ae8479fd02a87aa299ace8c04d40cfe3aa61971a4",
-    "maps": [
-      "M0",
-      "M1",
-      "M2",
-      "M3"
-    ],
-    "ns": "DEV-R2-D02",
-    "objective": "test temporal withdrawal valuation and directional single-track access, crossed with unmodified individual motion",
-    "original": "9cd7673e7d0526293ba51048a29773d8f2c586c049b0902108c2c935fa7d9d0a",
-    "original_H": 720,
-    "other": [
-      "lanes",
-      "temporal",
-      "batchvalue",
-      "survive",
-      "panels"
-    ],
-    "parent": "fd179ec",
-    "plan": "dev2",
-    "plugins": [
-      "reserve"
-    ],
-    "primary": [],
-    "primary_window": "[H/4,3H/4) after all step events",
-    "random_seed": 20261222,
-    "reps": 3,
-    "response": "All observable releases through H-30, observed inclusive at 30. Also terminal service on all released.",
-    "safety": "zero debit, separation >=0.75 including independent move/hover combinations",
-    "seeds": "dcf5a25e905aac1b030b12329c7354c50794d7dac38a47bf4b16d34e6a9ba047",
-    "star": 0.4622222222222222,
-    "stop": "fixed panel, require all cells, no outcome-based extension or removals",
-    "total": 432
-  },
-  "D03": {
-    "arms": [
-      "Calendar@Gate",
-      "Known@Gate",
-      "Risk@Gate",
-      "Balance@Gate",
-      "Cycle@Gate",
-      "NoPlan@Gate",
-      "Independent@Gate",
-      "Additive@Gate",
-      "LegacyLoss@Gate",
-      "OpenClass@Gate",
-      "Expedite@Gate",
-      "Ponly@Gate",
-      "On@Gate",
-      "Budget64@Gate",
-      "FLocal@Gate",
-      "Calendar@I",
-      "Calendar@Hand",
-      "Calendar@Dock",
-      "Ponly@Dock",
-      "Budget64@Dock",
-      "FLocal@Dock"
-    ],
-    "created": "2026-12-22T18:50:56.912668+08:00",
-    "custom": "handoff",
-    "draws": 20000,
-    "inference": "Two loads averaged before paired, map-stratified resampling. Equal map weight. Bonferroni percentile family. Positive = lower backlog of focus policy.",
-    "init_n": 24,
-    "inputs": 24,
-    "key": "D03",
-    "levels": [
-      "1.00",
-      "1.20"
-    ],
-    "manifest": "7a96e8b1490a6672440ce88847a40a571477d549165f3cdfb795d63c417a3d2a",
-    "maps": [
-      "M0",
-      "M1",
-      "M2",
-      "M3"
-    ],
-    "ns": "DEV-R2-D03",
-    "objective": "simultaneous commitment and prospective matching, with same point-of-delivery scoring for all arms",
-    "original": "9cd7673e7d0526293ba51048a29773d8f2c586c049b0902108c2c935fa7d9d0a",
-    "original_H": 720,
-    "other": [
-      "handoff",
-      "lanes",
-      "temporal",
-      "batchvalue",
-      "survive",
-      "panels"
-    ],
-    "parent": "fd179ec",
-    "plan": "dev3",
-    "plugins": [
-      "assignment"
-    ],
-    "primary": [],
-    "primary_window": "[H/4,3H/4) after all step events",
-    "random_seed": 20261222,
-    "reps": 3,
-    "response": "All observable releases through H-30, observed inclusive at 30. Also terminal service on all released.",
-    "safety": "zero debit, separation >=0.75 including independent move/hover combinations",
-    "seeds": "7b8d8d37967e93c4040738fabb338199a2c5f1016fcdfd2b87b2cb5f95a01c5e",
-    "star": 0.4622222222222222,
-    "stop": "fixed panel, require all cells, no outcome-based extension or removals",
-    "total": 504
-  },
-  "D04": {
-    "arms": [
-      "Seats@Gate",
-      "EqualSeats@Gate",
-      "PaidSeats@Gate",
-      "DeferredSeats@Gate",
-      "FarSeats@Gate",
-      "QuickSeats@Gate",
-      "SlotHedge@Gate",
-      "SlotHedgeOff@Gate",
-      "SlotStrong@Gate",
-      "SlotWide@Gate",
-      "SlotEqual@Gate",
-      "SlotFree@Gate",
-      "SlotLocal@Gate",
-      "Balance@Gate",
-      "Ponly@Gate",
-      "Budget64@Gate",
-      "FLocal@Gate"
-    ],
-    "created": "2026-12-22T18:57:36.618026+08:00",
-    "custom": "lanes",
-    "draws": 20000,
-    "inference": "Two loads averaged before paired, map-stratified resampling. Equal map weight. Bonferroni percentile family. Positive = lower backlog of focus policy.",
-    "init_n": 24,
-    "inputs": 24,
-    "key": "D04",
-    "levels": [
-      "1.00",
-      "1.20"
-    ],
-    "manifest": "4258051219f1866ba47c6b521c02d4db47b16c2c7400ad10d21f442eb1c4ff4a",
-    "maps": [
-      "M0",
-      "M1",
-      "M2",
-      "M3"
-    ],
-    "ns": "DEV-R2-D04",
-    "objective": "exact current and total admission constraints on ordered return groups versus current-only and speculative matching",
-    "original": "9cd7673e7d0526293ba51048a29773d8f2c586c049b0902108c2c935fa7d9d0a",
-    "original_H": 720,
-    "other": [
-      "lanes",
-      "temporal",
-      "batchvalue",
-      "survive",
-      "panels"
-    ],
-    "parent": "fd179ec",
-    "plan": "dev4",
-    "plugins": [
-      "capacity",
-      "assignment"
-    ],
-    "primary": [],
-    "primary_window": "[H/4,3H/4) after all step events",
-    "random_seed": 20261222,
-    "reps": 3,
-    "response": "All observable releases through H-30, observed inclusive at 30. Also terminal service on all released.",
-    "safety": "zero debit, separation >=0.75 including independent move/hover combinations",
-    "seeds": "0c6e646a1519c60e034160decad1f19a28ccef62ed50ea22268210b5f87410f6",
-    "star": 0.4622222222222222,
-    "stop": "fixed panel, require all cells, no outcome-based extension or removals",
-    "total": 408
-  },
-  "D05": {
-    "arms": [
-      "Exposure@Gate",
-      "WaveRisk@Gate",
-      "WaveLog@Gate",
-      "QueueLog@Gate",
-      "Constant@Gate",
-      "NoDelayCost@Gate",
-      "NoFuture@Gate",
-      "NoGlobal@Gate",
-      "Equity@Gate",
-      "NoEquity@Gate",
-      "Uniform@Gate",
-      "ShortWeight@Gate",
-      "Exposure90@Gate",
-      "Unpaid@Gate",
-      "SlotWide@Gate",
-      "FarSeats@Gate",
-      "Ponly@Gate",
-      "Budget64@Gate",
-      "FLocal@Gate",
-      "Budget64@J",
-      "FLocal@J",
-      "Exposure@I"
-    ],
-    "created": "2026-12-22T19:03:00.214268+08:00",
-    "custom": "lanes",
-    "draws": 20000,
-    "inference": "Two loads averaged before paired, map-stratified resampling. Equal map weight. Bonferroni percentile family. Positive = lower backlog of focus policy.",
-    "init_n": 24,
-    "inputs": 24,
-    "key": "D05",
-    "levels": [
-      "1.00",
-      "1.20"
-    ],
-    "manifest": "799d2bcb80d0a6321314e93b3b30244787d9e767d49b7b3c75fd4daba45ce498",
-    "maps": [
-      "M0",
-      "M1",
-      "M2",
-      "M3"
-    ],
-    "ns": "DEV-R2-D05",
-    "objective": "queue externality of unproductive flight, forward capacity credit and time weighting, original J and matched controls",
-    "original": "9cd7673e7d0526293ba51048a29773d8f2c586c049b0902108c2c935fa7d9d0a",
-    "original_H": 720,
-    "other": [
-      "lanes",
-      "temporal",
-      "batchvalue",
-      "survive",
-      "panels"
-    ],
-    "parent": "fd179ec",
-    "plan": "dev5",
-    "plugins": [
-      "workload_value",
-      "capacity"
-    ],
-    "primary": [],
-    "primary_window": "[H/4,3H/4) after all step events",
-    "random_seed": 20261222,
-    "reps": 3,
-    "response": "All observable releases through H-30, observed inclusive at 30. Also terminal service on all released.",
-    "safety": "zero debit, separation >=0.75 including independent move/hover combinations",
-    "seeds": "d77dedd32fbc6739a76cd7bd128dfa513e6c853bc68becb9239c1833f9175082",
-    "star": 0.4622222222222222,
-    "stop": "fixed panel, require all cells, no outcome-based extension or removals",
-    "total": 528
-  },
-  "D06": {
-    "arms": [
-      "Cohort@Gate",
-      "LeftPrice@Gate",
-      "RightPrice@Gate",
-      "RankPrice@Gate",
-      "NoPrice@Gate",
-      "NoAccessCost@Gate",
-      "Work@Gate",
-      "Intensive@Gate",
-      "NoLater@Gate",
-      "OwnOffer@Gate",
-      "NoAheadFloor@Gate",
-      "CurrentQuality@Gate",
-      "EqualTime@Gate",
-      "RootTime@Gate",
-      "NoUrgent@Gate",
-      "FastCare@Gate",
-      "SlotWide@Gate",
-      "Ponly@Gate",
-      "On@Gate",
-      "Budget64@Gate",
-      "FLocal@Gate",
-      "Cohort@I",
-      "Budget64@J",
-      "FLocal@J"
-    ],
-    "created": "2026-12-22T19:09:54.266871+08:00",
-    "custom": "lanes",
-    "draws": 20000,
-    "inference": "Two loads averaged before paired, map-stratified resampling. Equal map weight. Bonferroni percentile family. Positive = lower backlog of focus policy.",
-    "init_n": 24,
-    "inputs": 24,
-    "key": "D06",
-    "levels": [
-      "1.00",
-      "1.20"
-    ],
-    "manifest": "69e79a66429f041e49704230b56d0440aad539604d85703bd43d7cde497a37f8",
-    "maps": [
-      "M0",
-      "M1",
-      "M2",
-      "M3"
-    ],
-    "ns": "DEV-R2-D06",
-    "objective": "derive a cohort-specific supporting long-service price from the constrained value function, then test time discount, priority and coordination",
-    "original": "9cd7673e7d0526293ba51048a29773d8f2c586c049b0902108c2c935fa7d9d0a",
-    "original_H": 720,
-    "other": [
-      "lanes",
-      "temporal",
-      "batchvalue",
-      "survive",
-      "panels"
-    ],
-    "parent": "fd179ec",
-    "plan": "dev6",
-    "plugins": [
-      "cohort",
-      "capacity"
-    ],
-    "primary": [],
-    "primary_window": "[H/4,3H/4) after all step events",
-    "random_seed": 20261222,
-    "reps": 3,
-    "response": "All observable releases through H-30, observed inclusive at 30. Also terminal service on all released.",
-    "safety": "zero debit, separation >=0.75 including independent move/hover combinations",
-    "seeds": "c4586dd3a2f3be306c695962c3e5f79b57929a70ddf24eb11fa3ba65394af4e6",
-    "star": 0.4622222222222222,
-    "stop": "fixed panel, require all cells, no outcome-based extension or removals",
-    "total": 576
-  },
-  "D07": {
-    "arms": [
-      "Forecast@Gate",
-      "Stable@Gate",
-      "Half@Gate",
-      "FirstWave@Gate",
-      "FourWaves@Gate",
-      "Floating@Gate",
-      "FutureRank@Gate",
-      "FixedRank@Gate",
-      "NoHedge@Gate",
-      "NoCohort@Gate",
-      "OwnCohort@Gate",
-      "Even@Gate",
-      "NoTarget@Gate",
-      "Relaxed@Gate",
-      "Protected@Gate",
-      "RightPrice@Gate",
-      "RankPrice@Gate",
-      "PriceCare@Gate",
-      "PriceGoal@Gate",
-      "RankCare@Gate",
-      "HedgeCare@Gate",
-      "PriceStep@Gate",
-      "PriorityStep@Gate",
-      "SlotWide@Gate",
-      "Ponly@Gate",
-      "Budget64@Gate",
-      "FLocal@Gate",
-      "Budget64@J",
-      "FLocal@J"
-    ],
-    "created": "2026-12-22T19:17:19.367901+08:00",
-    "custom": "lanes",
-    "draws": 20000,
-    "inference": "Two loads averaged before paired, map-stratified resampling. Equal map weight. Bonferroni percentile family. Positive = lower backlog of focus policy.",
-    "init_n": 24,
-    "inputs": 24,
-    "key": "D07",
-    "levels": [
-      "1.00",
-      "1.20"
-    ],
-    "manifest": "88132071ffe74aebd5463cd96864d5b7da8f95e2b4e8edfbb5606a99c0618ace",
-    "maps": [
-      "M0",
-      "M1",
-      "M2",
-      "M3"
-    ],
-    "ns": "DEV-R2-D07",
-    "objective": "last development panel. Exact wave threshold uncertainty versus deterministic cohort pricing, direct comparisons with the price of priority protection.",
-    "original": "9cd7673e7d0526293ba51048a29773d8f2c586c049b0902108c2c935fa7d9d0a",
-    "original_H": 720,
-    "other": [
-      "lanes",
-      "cohort",
-      "temporal",
-      "batchvalue",
-      "survive",
-      "panels"
-    ],
-    "parent": "fd179ec",
-    "plan": "dev7",
-    "plugins": [
-      "riskprice",
-      "capacity"
-    ],
-    "primary": [],
-    "primary_window": "[H/4,3H/4) after all step events",
-    "random_seed": 20261222,
-    "reps": 3,
-    "response": "All observable releases through H-30, observed inclusive at 30. Also terminal service on all released.",
-    "safety": "zero debit, separation >=0.75 including independent move/hover combinations",
-    "seeds": "433cd2b44ae95496a2543562ab72bf8dcffd3109553eb8ffcd990623f1a1a6dd",
-    "star": 0.4622222222222222,
-    "stop": "fixed panel, require all cells, no outcome-based extension or removals",
-    "total": 696
-  },
-  "D08": {
-    "arms": [
-      "SlotWide@Gate",
-      "SlotWide@Chain",
-      "SlotWide@Align",
-      "SlotWide@Both",
-      "SlotWide@Exit",
-      "SlotWide@Split",
-      "SlotWide@Link",
-      "SlotWide@Exact",
-      "SlotWide@Far",
-      "SlotWide@HalfChain",
-      "Dispatch@Gate",
-      "Dispatch@Chain",
-      "Dispatch@Align",
-      "Dispatch@Both",
-      "Dispatch@Link",
-      "Budget64@Gate",
-      "Budget64@J",
-      "FLocal@J"
-    ],
-    "created": "2026-12-22T19:44:50.817771+08:00",
-    "custom": "integrate",
-    "draws": 20000,
-    "inference": "Two loads averaged before paired, map-stratified resampling. Equal map weight. Bonferroni percentile family. Positive = lower backlog of focus policy.",
-    "init_n": 24,
-    "inputs": 16,
-    "key": "D08",
-    "levels": [
-      "1.00",
-      "1.20"
-    ],
-    "manifest": "0d36111ef3338cb2358fcb6caa010e85fe3265585081c8367ff5b79b9a4f936e",
-    "maps": [
-      "M0",
-      "M1",
-      "M2",
-      "M3"
-    ],
-    "ns": "DEV-R2-D08",
-    "objective": "Separate development after D07, uses no T or transfer outputs. End-to-end service progress in motion planning and the first contact point of a service disk. Preserve all gates and final checks.",
-    "original": "9cd7673e7d0526293ba51048a29773d8f2c586c049b0902108c2c935fa7d9d0a",
-    "original_H": 720,
-    "other": [
-      "panels",
-      "lanes",
-      "handoff",
-      "cohort",
-      "batchvalue",
-      "survive",
-      "external",
-      "integrate",
-      "trial_plan"
-    ],
-    "parent": "fd179ec",
-    "plan": "dev8",
-    "plugins": [
-      "finalpolicy",
-      "riskprice",
-      "capacity",
-      "temporal",
-      "rolling"
-    ],
-    "primary": [],
-    "primary_window": "[H/4,3H/4) after all step events",
-    "random_seed": 20261222,
-    "reps": 2,
-    "response": "All observable releases through H-30, observed inclusive at 30. Also terminal service on all released.",
-    "safety": "zero debit, separation >=0.75 including independent move/hover combinations",
-    "seeds": "ead51c627c9e08e52acf96d63c3ee9cdb6dc65e4d2a906e032bb0852c7798e79",
-    "star": 0.4622222222222222,
-    "stop": "fixed panel, require all cells, no outcome-based extension or removals",
-    "total": 288
-  },
-  "K01": {
-    "H": 720,
-    "arms": [
-      "Dispatch@Gate",
-      "Budget64@Gate",
-      "SlotWide@Chain",
-      "Budget64@Chain"
-    ],
-    "created": "2026-12-22T21:16:55.459010+08:00",
-    "custom": "compact",
-    "draws": 20000,
-    "focus": "Dispatch@Gate",
-    "inference": "Two loads averaged before paired, map-stratified resampling. Equal map weight. Bonferroni percentile family. Positive = lower backlog of focus policy.",
-    "init_n": 24,
-    "inputs": 48,
-    "interactions": [],
-    "key": "K01",
-    "levels": [
-      "small",
-      "large"
-    ],
-    "manifest": "e41076f3c3745d7b6aebefc811a1a897a0f88b151eaa45e27130ae9b75ac7d54",
-    "maps": [
-      "M4",
-      "M5",
-      "M6"
-    ],
-    "ns": "STRESS-R2-K01",
-    "objective": "Engineering validation of a polynomial simultaneous-release solver. Same two controllers, formulas, information, input law and safety filter. No new primary contrast, and no pooling with earlier timing or outcome studies.",
-    "original": "9cd7673e7d0526293ba51048a29773d8f2c586c049b0902108c2c935fa7d9d0a",
-    "original_H": 720,
-    "other": [
-      "panels",
-      "lanes",
-      "handoff",
-      "cohort",
-      "batchvalue",
-      "survive",
-      "external",
-      "integrate",
-      "trial_plan",
-      "extension"
-    ],
-    "parent": "fd179ec",
-    "plan": "compact",
-    "plugins": [
-      "finalpolicy",
-      "riskprice",
-      "capacity",
-      "temporal",
-      "rolling"
-    ],
-    "primary": [],
-    "primary_window": "[H/4,3H/4) after all step events",
-    "random_seed": 20261222,
-    "reps": 8,
-    "response": "All observable releases through H-30, observed inclusive at 30. Also terminal service on all released.",
-    "safety": "zero debit, separation >=0.75 including independent move/hover combinations",
-    "secondary": [
-      [
-        "SlotWide@Chain",
-        "Budget64@Chain"
-      ]
-    ],
-    "seeds": "92f24170f5e4280fdfac152a38e251b1d3f761b867572da879d2a3478b804022",
-    "star": 0.4622222222222222,
-    "stop": "fixed panel, require all cells, no outcome-based extension or removals",
-    "total": 192
-  },
-  "L01": {
-    "H": 2160,
-    "arms": [
-      "Dispatch@Gate",
-      "Drop@Gate",
-      "Duplicate@Gate",
-      "Budget64@Gate",
-      "FlowQuota@Gate",
-      "Ponly@Gate",
-      "SlotWide@Gate"
-    ],
-    "created": "2026-12-22T19:29:45.264572+08:00",
-    "custom": "external",
-    "draws": 20000,
-    "focus": "Dispatch@Gate",
-    "inference": "Two loads averaged before paired, map-stratified resampling. Equal map weight. Bonferroni percentile family. Positive = lower backlog of focus policy.",
-    "init_n": 24,
-    "inputs": 40,
-    "key": "L01",
-    "levels": [
-      "1.00",
-      "1.20"
-    ],
-    "manifest": "3233844c4c463f06e3ae4a9b77bbc153d658a52696e2ef82a62958e6ebf167ce",
-    "maps": [
-      "M0",
-      "M1",
-      "M2",
-      "M3"
-    ],
-    "ns": "STRESS-LONG-R2-L01",
-    "objective": "Exploratory finite 2160-step congestion. The primary window is [540,1620). No extrapolation to stability.",
-    "original": "9cd7673e7d0526293ba51048a29773d8f2c586c049b0902108c2c935fa7d9d0a",
-    "original_H": 720,
-    "other": [
-      "panels",
-      "lanes",
-      "handoff",
-      "cohort",
-      "batchvalue",
-      "survive",
-      "external",
-      "trial_plan"
-    ],
-    "parent": "fd179ec",
-    "plan": "stress_plan",
-    "plugins": [
-      "finalpolicy",
-      "riskprice",
-      "capacity",
-      "temporal",
-      "rolling"
-    ],
-    "primary": [],
-    "primary_window": "[H/4,3H/4) after all step events",
-    "random_seed": 20261222,
-    "reps": 5,
-    "response": "All observable releases through H-30, observed inclusive at 30. Also terminal service on all released.",
-    "safety": "zero debit, separation >=0.75 including independent move/hover combinations",
-    "seeds": "3477f88e33d3a9a27b8d33addc00d6627bf0fcb9ea7f939abbcec8609f1e289a",
-    "star": 0.4622222222222222,
-    "stop": "fixed panel, require all cells, no outcome-based extension or removals",
-    "total": 280
   },
   "L02": {
     "H": 2160,
@@ -892,20 +57,15 @@
       "Budget64@Chain",
       "SlotOwn@Chain"
     ],
-    "created": "2026-12-22T20:07:27.093502+08:00",
     "custom": "extension",
     "draws": 20000,
-    "focus": "SlotWide@Chain",
-    "inference": "Two loads averaged before paired, map-stratified resampling. Equal map weight. Bonferroni percentile family. Positive = lower backlog of focus policy.",
     "init_n": 24,
     "inputs": 32,
-    "interactions": [],
     "key": "L02",
     "levels": [
       "1.00",
       "1.20"
     ],
-    "manifest": "6f61a34dae6bf7aae44fc6e5a7e83d42493097a2e748ddab3fa00f0289c67a48",
     "maps": [
       "M0",
       "M1",
@@ -913,21 +73,6 @@
       "M3"
     ],
     "ns": "STRESS-R2-L02",
-    "objective": "Supplementary operating tests of the application policy. Exploratory finite 2160-step congestion. The primary window is [540,1620). No extrapolation to stability.",
-    "original": "9cd7673e7d0526293ba51048a29773d8f2c586c049b0902108c2c935fa7d9d0a",
-    "original_H": 720,
-    "other": [
-      "panels",
-      "lanes",
-      "handoff",
-      "cohort",
-      "batchvalue",
-      "survive",
-      "external",
-      "integrate",
-      "trial_plan"
-    ],
-    "parent": "fd179ec",
     "plan": "extension",
     "plugins": [
       "finalpolicy",
@@ -940,12 +85,7 @@
     "primary_window": "[H/4,3H/4) after all step events",
     "random_seed": 20261222,
     "reps": 4,
-    "response": "All observable releases through H-30, observed inclusive at 30. Also terminal service on all released.",
-    "safety": "zero debit, separation >=0.75 including independent move/hover combinations",
-    "secondary": [],
-    "seeds": "225c96b3444781dcf182c9e2a1960d7bff25fb741ac667e285add99e2c7e5a16",
     "star": 0.4622222222222222,
-    "stop": "fixed panel, require all cells, no outcome-based extension or removals",
     "total": 128
   },
   "R01": {
@@ -960,20 +100,15 @@
       "TravelFloor@Chain",
       "SlotWide@Chain"
     ],
-    "created": "2026-12-22T21:39:04.725872+08:00",
     "custom": "extension",
     "draws": 20000,
-    "focus": "Dispatch@Gate",
-    "inference": "Two loads averaged before paired, map-stratified resampling. Equal map weight. Bonferroni percentile family. Positive = lower backlog of focus policy.",
     "init_n": 24,
     "inputs": 128,
-    "interactions": [],
     "key": "R01",
     "levels": [
       "1.00",
       "1.20"
     ],
-    "manifest": "959eac58de938f2c35e626b6bef1bcec6eb0fb4ba9cb9199380855eb0d6d63a8",
     "maps": [
       "M0",
       "M1",
@@ -981,22 +116,6 @@
       "M3"
     ],
     "ns": "CONF-R2-R01",
-    "objective": "Pure cost of competition between later aircraft for distinct orders at single-current decisions. New diagnostic family after T01. Two primary comparisons. Secondary path dependence and non-additive dynamics acknowledged.",
-    "original": "9cd7673e7d0526293ba51048a29773d8f2c586c049b0902108c2c935fa7d9d0a",
-    "original_H": 720,
-    "other": [
-      "panels",
-      "lanes",
-      "handoff",
-      "cohort",
-      "batchvalue",
-      "survive",
-      "external",
-      "integrate",
-      "trial_plan",
-      "extension"
-    ],
-    "parent": "fd179ec",
     "plan": "rival",
     "plugins": [
       "finalpolicy",
@@ -1019,101 +138,8 @@
     "primary_window": "[H/4,3H/4) after all step events",
     "random_seed": 20261222,
     "reps": 16,
-    "response": "All observable releases through H-30, observed inclusive at 30. Also terminal service on all released.",
-    "safety": "zero debit, separation >=0.75 including independent move/hover combinations",
-    "secondary": [
-      [
-        "WithFloor@Gate",
-        "Rival@Gate"
-      ],
-      [
-        "Dispatch@Gate",
-        "WithFloor@Gate"
-      ],
-      [
-        "TravelFloor@Chain",
-        "TravelRival@Chain"
-      ],
-      [
-        "SlotWide@Chain",
-        "TravelFloor@Chain"
-      ],
-      [
-        "Dispatch@Gate",
-        "Duplicate@Gate"
-      ],
-      [
-        "SlotWide@Chain",
-        "SlotOwn@Chain"
-      ]
-    ],
-    "seeds": "c0281dbe3f9c567bd76f95b5f3859aed48ffb693f2271bda761e069e5b06f520",
     "star": 0.4622222222222222,
-    "stop": "fixed panel, require all cells, no outcome-based extension or removals",
     "total": 1024
-  },
-  "S01": {
-    "H": 720,
-    "arms": [
-      "Dispatch@Gate",
-      "Drop@Gate",
-      "Duplicate@Gate",
-      "Budget64@Gate",
-      "FlowQuota@Gate",
-      "FLocal@Gate"
-    ],
-    "created": "2026-12-22T19:29:53.878093+08:00",
-    "custom": "external",
-    "draws": 20000,
-    "focus": "Dispatch@Gate",
-    "inference": "Two loads averaged before paired, map-stratified resampling. Equal map weight. Bonferroni percentile family. Positive = lower backlog of focus policy.",
-    "init_n": 24,
-    "inputs": 48,
-    "key": "S01",
-    "levels": [
-      "original",
-      "limited"
-    ],
-    "manifest": "6d86356076a467156abe005214e067f4698c325816b0b6e230b64047056bc6af",
-    "maps": [
-      "M0",
-      "M1",
-      "M2",
-      "M3"
-    ],
-    "ns": "STRESS-STATIONS-R2-S01",
-    "objective": "Service capacity sensitivity at 0.8 of the reference. Pair FCFS and original within inputs. Report both and their difference, never a pooled claim.",
-    "original": "9cd7673e7d0526293ba51048a29773d8f2c586c049b0902108c2c935fa7d9d0a",
-    "original_H": 720,
-    "other": [
-      "panels",
-      "lanes",
-      "handoff",
-      "cohort",
-      "batchvalue",
-      "survive",
-      "external",
-      "trial_plan"
-    ],
-    "parent": "fd179ec",
-    "plan": "stress_plan",
-    "plugins": [
-      "finalpolicy",
-      "riskprice",
-      "capacity",
-      "temporal",
-      "rolling"
-    ],
-    "primary": [],
-    "primary_window": "[H/4,3H/4) after all step events",
-    "random_seed": 20261222,
-    "reps": 6,
-    "response": "All observable releases through H-30, observed inclusive at 30. Also terminal service on all released.",
-    "safety": "zero debit, separation >=0.75 including independent move/hover combinations",
-    "seeds": "54d4821a3c4eb2e726dcbbdd7a10a08669db9f387ca6cebc55bd85b8f01c289a",
-    "star": 0.4622222222222222,
-    "stop": "fixed panel, require all cells, no outcome-based extension or removals",
-    "total": 288
   },
   "S02": {
     "H": 720,
@@ -1123,20 +149,15 @@
       "Budget64@Chain",
       "SlotOwn@Chain"
     ],
-    "created": "2026-12-22T20:07:34.914733+08:00",
     "custom": "extension",
     "draws": 20000,
-    "focus": "SlotWide@Chain",
-    "inference": "Two loads averaged before paired, map-stratified resampling. Equal map weight. Bonferroni percentile family. Positive = lower backlog of focus policy.",
     "init_n": 24,
     "inputs": 32,
-    "interactions": [],
     "key": "S02",
     "levels": [
       "original",
       "limited"
     ],
-    "manifest": "a3ce128532192503b341289fc2ed9df40e3500f287f87c2fd7f749679c2640e9",
     "maps": [
       "M0",
       "M1",
@@ -1144,21 +165,6 @@
       "M3"
     ],
     "ns": "STRESS-R2-S02",
-    "objective": "Supplementary operating tests of the application policy. Service capacity sensitivity at 0.8 of the reference. Pair FCFS and original within inputs. Report both and their difference, never a pooled claim.",
-    "original": "9cd7673e7d0526293ba51048a29773d8f2c586c049b0902108c2c935fa7d9d0a",
-    "original_H": 720,
-    "other": [
-      "panels",
-      "lanes",
-      "handoff",
-      "cohort",
-      "batchvalue",
-      "survive",
-      "external",
-      "integrate",
-      "trial_plan"
-    ],
-    "parent": "fd179ec",
     "plan": "extension",
     "plugins": [
       "finalpolicy",
@@ -1171,12 +177,7 @@
     "primary_window": "[H/4,3H/4) after all step events",
     "random_seed": 20261222,
     "reps": 4,
-    "response": "All observable releases through H-30, observed inclusive at 30. Also terminal service on all released.",
-    "safety": "zero debit, separation >=0.75 including independent move/hover combinations",
-    "secondary": [],
-    "seeds": "5cb59ad1ecdaa564bb17d729e5a018c6a8e45d12d79ce6883bf9f6b90a97ab54",
     "star": 0.4622222222222222,
-    "stop": "fixed panel, require all cells, no outcome-based extension or removals",
     "total": 128
   },
   "T01": {
@@ -1221,51 +222,15 @@
       "PoolBase@I",
       "PoolJoint@I"
     ],
-    "created": "2026-12-22T19:28:00.235216+08:00",
     "custom": "lanes",
     "draws": 20000,
-    "focus": "Dispatch@Gate",
-    "inference": "Two loads averaged before paired, map-stratified resampling. Equal map weight. Bonferroni percentile family. Positive = lower backlog of focus policy.",
     "init_n": 24,
     "inputs": 128,
-    "interactions": [
-      [
-        "Dispatch@Gate",
-        "Budget64@Gate",
-        "Dispatch@I",
-        "Budget64@I"
-      ],
-      [
-        "Dispatch@Gate",
-        "FLocal@Gate",
-        "Dispatch@I",
-        "FLocal@I"
-      ],
-      [
-        "Dispatch@Gate",
-        "Unpriced@Gate",
-        "Untimed@Gate",
-        "UniformFree@Gate"
-      ],
-      [
-        "Dispatch@Gate",
-        "BonusOnly@Gate",
-        "FloorOnly@Gate",
-        "NoQuality@Gate"
-      ],
-      [
-        "Dispatch@Gate",
-        "Dispatch@I",
-        "Dispatch@GateJ",
-        "Dispatch@J"
-      ]
-    ],
     "key": "T01",
     "levels": [
       "1.00",
       "1.20"
     ],
-    "manifest": "2c0db4e6dfb8f580ba4dddd151f1b41ad906a6bf061b33eb63a7f4f5f82d0b17",
     "maps": [
       "M0",
       "M1",
@@ -1273,19 +238,6 @@
       "M3"
     ],
     "ns": "CONF-R2-T01",
-    "objective": "Simultaneous family on B only. Compare no allocation to the return cohort, independent first-order pricing, no long-trip price, matched Flow, and original ALNS-64 and FLocal with J. Other tests are secondary.",
-    "original": "9cd7673e7d0526293ba51048a29773d8f2c586c049b0902108c2c935fa7d9d0a",
-    "original_H": 720,
-    "other": [
-      "panels",
-      "lanes",
-      "handoff",
-      "cohort",
-      "batchvalue",
-      "survive",
-      "external"
-    ],
-    "parent": "fd179ec",
     "plan": "trial_plan",
     "plugins": [
       "finalpolicy",
@@ -1323,97 +275,7 @@
     "primary_window": "[H/4,3H/4) after all step events",
     "random_seed": 20261222,
     "reps": 16,
-    "response": "All observable releases through H-30, observed inclusive at 30. Also terminal service on all released.",
-    "safety": "zero debit, separation >=0.75 including independent move/hover combinations",
-    "secondary": [
-      [
-        "SlotWide@Gate",
-        "SlotOwn@Gate"
-      ],
-      [
-        "SlotWide@Gate",
-        "SlotNow@Gate"
-      ],
-      [
-        "SlotWide@Gate",
-        "SlotFlat@Gate"
-      ],
-      [
-        "SlotWide@Gate",
-        "SlotPlain@Gate"
-      ],
-      [
-        "SlotWide@Gate",
-        "Ponly@Gate"
-      ],
-      [
-        "SlotWide@Gate",
-        "Budget64@Gate"
-      ],
-      [
-        "SlotWide@Gate",
-        "FlowQuota@Gate"
-      ],
-      [
-        "PoolJoint@I",
-        "PoolBase@I"
-      ],
-      [
-        "Dispatch@I",
-        "Dispatch@no_next"
-      ],
-      [
-        "Dispatch@M",
-        "Dispatch@I"
-      ],
-      [
-        "Dispatch@J",
-        "Dispatch@M"
-      ],
-      [
-        "Dispatch@GateJ",
-        "Dispatch@J"
-      ],
-      [
-        "Dispatch@I",
-        "Budget64@I"
-      ],
-      [
-        "Dispatch@I",
-        "FLocal@I"
-      ],
-      [
-        "Dispatch@J",
-        "Budget64@J"
-      ],
-      [
-        "Dispatch@J",
-        "FLocal@J"
-      ],
-      [
-        "On@Gate",
-        "Off@Gate"
-      ],
-      [
-        "On@Gate",
-        "Indep@Gate"
-      ],
-      [
-        "On@Gate",
-        "Ponly@Gate"
-      ],
-      [
-        "Budget64@Gate",
-        "Budget64@I"
-      ],
-      [
-        "FLocal@Gate",
-        "FLocal@I"
-      ]
-    ],
-    "seeds": "d219f55eab5138b90a4fb3f2dcea644dfe5afce8068d125fc16cad31d65d66a1",
     "star": 0.4622222222222222,
-    "stop": "fixed panel, require all cells, no outcome-based extension or removals",
     "total": 4864
   },
   "T02": {
@@ -1436,39 +298,15 @@
       "FLocal@Chain",
       "FLocal@Gate"
     ],
-    "created": "2026-12-22T20:06:44.374331+08:00",
     "custom": "extension",
     "draws": 20000,
-    "focus": "SlotWide@Chain",
-    "inference": "Two loads averaged before paired, map-stratified resampling. Equal map weight. Bonferroni percentile family. Positive = lower backlog of focus policy.",
     "init_n": 24,
     "inputs": 128,
-    "interactions": [
-      [
-        "SlotWide@Chain",
-        "Dispatch@Chain",
-        "SlotWide@Gate",
-        "Dispatch@Gate"
-      ],
-      [
-        "SlotWide@Chain",
-        "Budget64@Chain",
-        "SlotWide@Gate",
-        "Budget64@Gate"
-      ],
-      [
-        "SlotWide@Chain",
-        "FLocal@Chain",
-        "SlotWide@Gate",
-        "FLocal@Gate"
-      ]
-    ],
     "key": "T02",
     "levels": [
       "1.00",
       "1.20"
     ],
-    "manifest": "c856ee766d7f7f3720d5173adb470a47f92c5dcc3db50a56c4bf1489e155699c",
     "maps": [
       "M0",
       "M1",
@@ -1476,21 +314,6 @@
       "M3"
     ],
     "ns": "CONF-R2-T02",
-    "objective": "Application confirmation, six simultaneous comparisons on B within T02. Chain changes only the immediate approach potential under Gate. The scheduler is the D04 operational version with legacy long credits. No joint claim across T01 and T02.",
-    "original": "9cd7673e7d0526293ba51048a29773d8f2c586c049b0902108c2c935fa7d9d0a",
-    "original_H": 720,
-    "other": [
-      "panels",
-      "lanes",
-      "handoff",
-      "cohort",
-      "batchvalue",
-      "survive",
-      "external",
-      "integrate",
-      "trial_plan"
-    ],
-    "parent": "fd179ec",
     "plan": "extension",
     "plugins": [
       "finalpolicy",
@@ -1528,37 +351,7 @@
     "primary_window": "[H/4,3H/4) after all step events",
     "random_seed": 20261222,
     "reps": 16,
-    "response": "All observable releases through H-30, observed inclusive at 30. Also terminal service on all released.",
-    "safety": "zero debit, separation >=0.75 including independent move/hover combinations",
-    "secondary": [
-      [
-        "Dispatch@Chain",
-        "Dispatch@Gate"
-      ],
-      [
-        "Budget64@Chain",
-        "Budget64@Gate"
-      ],
-      [
-        "FLocal@Chain",
-        "FLocal@Gate"
-      ],
-      [
-        "SlotWide@Gate",
-        "Dispatch@Gate"
-      ],
-      [
-        "SlotWide@Gate",
-        "Budget64@Gate"
-      ],
-      [
-        "SlotWide@Gate",
-        "FLocal@Gate"
-      ]
-    ],
-    "seeds": "7a7b7f302d068f580987c0fab2c4ac3427772db68345d9f8ed5a27f4a3cd1fcc",
     "star": 0.4622222222222222,
-    "stop": "fixed panel, require all cells, no outcome-based extension or removals",
     "total": 2048
   },
   "W01": {
@@ -1573,34 +366,15 @@
       "OperationalJoint@Chain",
       "SlotOwn@Chain"
     ],
-    "boundary": 180,
-    "created": "2026-12-22T20:47:08.867207+08:00",
     "custom": "extension",
     "draws": 20000,
-    "focus": "Dispatch@Gate",
-    "inference": "Two loads averaged before paired, map-stratified resampling. Equal map weight. Bonferroni percentile family. Positive = lower backlog of focus policy.",
     "init_n": 24,
     "inputs": 128,
-    "interactions": [
-      [
-        "Dispatch@Gate",
-        "ToSeparate@Gate",
-        "ToJoint@Gate",
-        "Duplicate@Gate"
-      ],
-      [
-        "SlotWide@Chain",
-        "OperationalSeparate@Chain",
-        "OperationalJoint@Chain",
-        "SlotOwn@Chain"
-      ]
-    ],
     "key": "W01",
     "levels": [
       "1.00",
       "1.20"
     ],
-    "manifest": "4e83bd0ab9f9e497a672ad11defeee260c9b1046e5a1babb49423b4846a9d908",
     "maps": [
       "M0",
       "M1",
@@ -1608,22 +382,6 @@
       "M3"
     ],
     "ns": "CONF-R2-W01",
-    "objective": "Permanent switch of completion rule after matched history. Four separate primary effects after step 180. No pooling with earlier studies.",
-    "original": "9cd7673e7d0526293ba51048a29773d8f2c586c049b0902108c2c935fa7d9d0a",
-    "original_H": 720,
-    "other": [
-      "panels",
-      "lanes",
-      "handoff",
-      "cohort",
-      "batchvalue",
-      "survive",
-      "external",
-      "integrate",
-      "trial_plan",
-      "extension"
-    ],
-    "parent": "fd179ec",
     "plan": "crossover",
     "plugins": [
       "finalpolicy",
@@ -1654,93 +412,8 @@
     "primary_window": "[H/4,3H/4) after all step events",
     "random_seed": 20261222,
     "reps": 16,
-    "response": "All observable releases through H-30, observed inclusive at 30. Also terminal service on all released.",
-    "safety": "zero debit, separation >=0.75 including independent move/hover combinations",
-    "secondary": [
-      [
-        "Dispatch@Gate",
-        "Duplicate@Gate"
-      ],
-      [
-        "SlotWide@Chain",
-        "SlotOwn@Chain"
-      ]
-    ],
-    "seeds": "44bd97070f87e613d0929aec8eb45c20d87f5ea334dad10fc4894874340627eb",
     "star": 0.4622222222222222,
-    "stop": "fixed panel, require all cells, no outcome-based extension or removals",
     "total": 1024
-  },
-  "X01": {
-    "H": 720,
-    "arms": [
-      "Dispatch@Gate",
-      "Drop@Gate",
-      "Duplicate@Gate",
-      "Budget64@Gate",
-      "FlowQuota@Gate",
-      "Dispatch@I",
-      "FLocal@Gate",
-      "Ponly@Gate",
-      "SlotWide@Gate"
-    ],
-    "created": "2026-12-22T19:29:04.019569+08:00",
-    "custom": "external",
-    "draws": 20000,
-    "focus": "Dispatch@Gate",
-    "inference": "Two loads averaged before paired, map-stratified resampling. Equal map weight. Bonferroni percentile family. Positive = lower backlog of focus policy.",
-    "init_n": 24,
-    "inputs": 192,
-    "key": "X01",
-    "levels": [
-      "0.80",
-      "1.00",
-      "1.40",
-      "small",
-      "large",
-      "tidal",
-      "hub",
-      "burst"
-    ],
-    "manifest": "d1da5cef5ba4c384d5f0535edbd9122e542cb668c149d829541ed522ed69478d",
-    "maps": [
-      "M4",
-      "M5",
-      "M6"
-    ],
-    "ns": "STRESS-TRANSFER-R2-X01",
-    "objective": "Exploratory only. Report by condition. The three new maps have different connectivity. Nominal demand in small, large, tidal, hub and burst equals 1.00. Fleet changes keep 24 starting orders. No target on a cross-condition mean.",
-    "original": "9cd7673e7d0526293ba51048a29773d8f2c586c049b0902108c2c935fa7d9d0a",
-    "original_H": 720,
-    "other": [
-      "panels",
-      "lanes",
-      "handoff",
-      "cohort",
-      "batchvalue",
-      "survive",
-      "external",
-      "trial_plan"
-    ],
-    "parent": "fd179ec",
-    "plan": "stress_plan",
-    "plugins": [
-      "finalpolicy",
-      "riskprice",
-      "capacity",
-      "temporal",
-      "rolling"
-    ],
-    "primary": [],
-    "primary_window": "[H/4,3H/4) after all step events",
-    "random_seed": 20261222,
-    "reps": 8,
-    "response": "All observable releases through H-30, observed inclusive at 30. Also terminal service on all released.",
-    "safety": "zero debit, separation >=0.75 including independent move/hover combinations",
-    "seeds": "aeae6d8ddebd492d984ec2da42dea164051f77799e321e567b2ae662229a51e6",
-    "star": 0.4622222222222222,
-    "stop": "fixed panel, require all cells, no outcome-based extension or removals",
-    "total": 1728
   },
   "X02": {
     "H": 720,
@@ -1750,14 +423,10 @@
       "Budget64@Chain",
       "SlotOwn@Chain"
     ],
-    "created": "2026-12-22T20:06:55.054082+08:00",
     "custom": "extension",
     "draws": 20000,
-    "focus": "SlotWide@Chain",
-    "inference": "Two loads averaged before paired, map-stratified resampling. Equal map weight. Bonferroni percentile family. Positive = lower backlog of focus policy.",
     "init_n": 24,
     "inputs": 144,
-    "interactions": [],
     "key": "X02",
     "levels": [
       "0.80",
@@ -1769,28 +438,12 @@
       "hub",
       "burst"
     ],
-    "manifest": "e0f1466423c261d64fe860d488ee9236c8b68a1ffe3ec2b00a514a194d3325b2",
     "maps": [
       "M4",
       "M5",
       "M6"
     ],
     "ns": "STRESS-R2-X02",
-    "objective": "Supplementary operating tests of the application policy. Exploratory only. Report by condition. The three new maps have different connectivity. Nominal demand in small, large, tidal, hub and burst equals 1.00. Fleet changes keep 24 starting orders. No target on a cross-condition mean.",
-    "original": "9cd7673e7d0526293ba51048a29773d8f2c586c049b0902108c2c935fa7d9d0a",
-    "original_H": 720,
-    "other": [
-      "panels",
-      "lanes",
-      "handoff",
-      "cohort",
-      "batchvalue",
-      "survive",
-      "external",
-      "integrate",
-      "trial_plan"
-    ],
-    "parent": "fd179ec",
     "plan": "extension",
     "plugins": [
       "finalpolicy",
@@ -1803,12 +456,7 @@
     "primary_window": "[H/4,3H/4) after all step events",
     "random_seed": 20261222,
     "reps": 6,
-    "response": "All observable releases through H-30, observed inclusive at 30. Also terminal service on all released.",
-    "safety": "zero debit, separation >=0.75 including independent move/hover combinations",
-    "secondary": [],
-    "seeds": "12c3d89dd55163791971831e9a27576df3431cf91372ee788e10a1876f2d0daf",
     "star": 0.4622222222222222,
-    "stop": "fixed panel, require all cells, no outcome-based extension or removals",
     "total": 576
   }
 }

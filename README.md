@@ -1,129 +1,74 @@
-# FSO-MAPD
+# Anticipating competition for follow-on orders in urban drone delivery
 
-## Dispatch and competition for follow-on orders
+This repository contains the simulation code, synthetic mission records and statistical analyses for the study. The model coordinates drones that can accept orders now with drones that will become available after delivery. A provisional order can be assigned to at most one returning drone. Only current assignments are implemented.
 
-This branch contains the code and synthetic mission records for the study of current assignments and future pickup competition in low-altitude drone delivery. The [earlier benchmark](#earlier-benchmark) remains available below. Its missions and estimates are separate.
+[Primary comparisons](results/table2_backlog.csv) · [Fleet performance](results/table3_fleet.csv) · [Long delays](results/table4_delays.csv) · [Experimental protocols](replication/panels.json) · [Mission records](replication/evidence.zip)
 
-### Reproduce the paired comparisons
+## Reproduce the reported results
 
-Run these commands from the repository root in a fresh Python environment. The numerical checks use NumPy. The simulation environment uses CPython 3.10 with the versions in [requirements.txt](requirements.txt).
+Run the following commands from the repository root in a clean Python environment with assertions enabled. The statistical analysis requires only NumPy. The full environment for simulation and plotting is listed in [requirements.txt](requirements.txt).
 
 ```sh
 python -m pip install numpy==2.2.6
 python reproduce_trc.py
-python replication/check_corollary.py
 ```
 
-The first script verifies the [evidence archive](replication/evidence.zip) against [its checksums](replication/manifest.json). It reconstructs 21 primary contrasts and 416 paired rows, checks the service-stage decomposition, common histories and 45,888 eligible dispatch decisions, and compares each output field with the archived values. Results are written to `trc_runs/statistics/mains.csv` and `trc_runs/statistics/T02.csv`. The corollary check enumerates admissible counts and subsets and tests a missing-edge counterexample. Leave Python assertions enabled.
+The command checks the archive and its individual files against the [SHA-256 manifest](replication/manifest.json), recomputes all 21 primary comparisons and 416 paired outcomes, and checks the numerical results against the archived estimates. It writes new files to `trc_runs/statistics/`. The published [results](results/) remain unchanged.
 
-### Replay a mission
+## Read the evidence
+
+| Paper | Data and code | Interpretation |
+| --- | --- | --- |
+| Table 1 and experimental design | [Panels](replication/panels.json), [input generation](trc/scenarios.py), [transfer layouts](mechanism_review/external.py) | Four core networks and three transfer networks |
+| Table 2 | [21 planned contrasts](results/table2_backlog.csv) | Original and corrected mean backlog differences, adjusted intervals and win/tie/loss counts |
+| Tables 3 and 4 | [Fleet](results/table3_fleet.csv), [delays](results/table4_delays.csv) | Delivery performance and the stages of orders still unfinished after more than 540 steps |
+| Figure 3 | [Decision counts](results/r01_decisions.csv), [network estimates](results/figure3_competition.csv), [plot](results/Competition.svg) | Competition with one idle drone and at least two forecast returns |
+| Figure 4 | [Priority effects](results/figure4_priority.csv), [plot](results/Priority.svg) | Changes in completion rates and restricted response times |
+| Figure 5 | [Transfer estimates](results/figure5_transfer.csv), [plot](results/Transfer.svg) | Eight demand and fleet conditions on M4–M6 |
+| Further analyses | [Pricing and movement](results/pricing_and_movement.csv), [long horizons](results/long_horizon.csv), [station access](results/station_access.csv) | Exploratory contrasts, including intervals that cross zero |
+| Verification | [Integer audit](results/integer_audit.csv), [separation](results/safety.csv), [serial timing](results/serial_timing.csv), [flow replay](results/flow_check.csv) | Rounding sensitivity, separation across move/hover outcomes and archived timing measurements |
+
+In R01, the two cost specifications share the same 64 paired blocks. The distinct-order rule changed 10,727 of 45,888 eligible decisions. Mean backlog fell by 0.985 orders under marginal pricing and 0.683 under empirical credits. In the exploratory T02 comparison with a common motion controller, the reductions were 5.73% against ALNS-64 and 8.66% against current-trip assignment. The joint service policy left 401 orders older than 540 steps at closing, compared with 42 under joint pickup-time assignment.
+
+### Experimental units
+
+| Panel | Question | Inputs | Policy runs |
+| --- | --- | ---: | ---: |
+| C01 | Preliminary dispatcher, three primary comparisons with individual forecasts | 128 | 1,024 |
+| T01 | Marginal prices, forecast weights and alternatives | 128 | 4,864 |
+| T02 | Empirical service credits and common motion control | 128 | 2,048 |
+| P1Q | Joint pickup-time comparator on the same T02 inputs | shared | 128 |
+| R01 | Distinct follow-on orders at eligible decisions | 128 | 1,024 |
+| W01 | Policy changes after 180 common steps | 128 | 1,024 |
+| X02 | Transfer to M4–M6 | 144 | 576 |
+| L02 | Extended operation over 2,160 steps | 32 | 128 |
+| S02 | Berth capacity and handling time | 32 | 128 |
+
+The eight panels contain 848 input records and 10,944 policy runs including P1Q. The five primary studies use separate inputs. Within each primary study, the two loads are averaged within each network and replication before stratified resampling. The 20,000 bootstrap draws use seed 20261222. Positive backlog differences favour the focal policy. The primary intervals use the planned family sizes of 3, 6, 6, 2 and 4 for C01, T01, T02, R01 and W01. Transfer, service and controller comparisons use ordinary 95% intervals.
+
+The [rounding audit](results/integer_audit.csv) covers the 17,676 runs across 22 panels reported in Section 5.4. These are overlapping audit counts. They must not be added to the study sample. Integer rounding changed assignments in 225 flagged missions, flight commands in 224 and mean backlog in 178. The separate [flow check](results/flow_check.csv) compares 174 small-fleet replays with the enumerative solver.
+
+## Replay the simulator and run the theory checks
+
+The reference simulation environment uses CPython 3.10.11. Input checks include a digest of compressed data and can depend on the Python and zlib versions. Use a fresh virtual environment and run the commands below without `-O`.
 
 ```sh
 python -m pip install -r requirements.txt
+python reproduce_trc.py --check-inputs
+python reproduce_trc.py --theory
+python reproduce_trc.py --replay R01 M0_0_1.00 TravelRival@Chain
 python reproduce_trc.py --replay T02 M0_0_1.00 SlotWide@Chain
 python reproduce_trc.py --replay T02 M0_0_1.00 PickupJoint@Chain
+python replication/plot_results.py
 ```
 
-Each command takes a panel key, input ID and policy. The replay verifies the regenerated input streams, runs the policy, reconstructs the safety and service metrics and checks the flight-command digest. Runtime measurements depend on the machine. The archived input digest covers a gzip stream, so a different compression library may lead to a checksum failure even with identical inputs. The reference environment uses CPython 3.10.11 on Windows.
+A replay takes a panel, input ID and policy. It regenerates the random streams, executes the policy and checks the command digest and recorded outcomes. The default uses integer quotas. Add `--original` to replay a pre-correction mission. For example, compare `T02 M1_1_1.20 Budget64@Chain` with and without this flag. Add `--compact` to use the flow implementation when there are no forecast rows. A full panel can be replayed with `python reproduce_trc.py --panel R01`. This runs all policy/input pairs sequentially and can take hours. Timings in the paper come from the archived serial measurements on an Intel Core i5-14600KF.
 
-- [Panel specifications](replication/panels.json) record the design, policies, generators and seed namespaces. Machine-specific build metadata is omitted.
-- [Simulation](trc/engine.py) and [dispatch](mechanism_review/execute.py) share the underlying engine and trajectory checks. [The revision layer](revision/policy.py) implements integer rounding and joint pickup-time assignment.
-- The archive contains 22 seed tables and 17,676 policy runs in `evidence/results/Q1_*.csv`. A further 128 runs of joint pickup-time assignment are in `P1Q.csv`. Multiple policies use the same mission. These row counts therefore exceed the number of independent samples.
-- [The paired analysis](replication/verify_results.py) uses C01, T01, T02, R01 and W01. It averages both loads within each map and replication before stratified resampling. The other panels retain the development and sensitivity results. The archive includes mission summaries and decision records for the reported checks. Detailed simulation trajectories can be regenerated by replay.
+The theory command checks feasible-set projection, the three terms of the omitted cost, the planning-cost bound and the proportional-quota corollary. The plotting command writes editable SVG and PDF versions of Figures 3–5 to `trc_runs/figures/`. Times New Roman is preferred when installed.
 
-### 中文复现说明
+## Implementation and archive
 
-在仓库根目录执行 `python reproduce_trc.py`，可从合成任务记录复核主比较、优先级与长期未完成订单统计、共同历史和后继竞争分析。`python replication/check_corollary.py` 核查推论的计数条件。单次仿真回放需要 CPython 3.10 和 `requirements.txt` 中的依赖。上面的两个示例使用同一组订单和飞行扰动，分别运行联合服务与联合取件时间策略。本分支保留各面板的实验口径，以下早期基准单独统计。
-
-## Earlier benchmark
-
-Reproducible experiments for online multi-UAV pickup and delivery with service-aware assignment and motion planning.
-
-[Per-seed results](data/per_seed.csv) · [Offline analysis](analyse.py) · [Simulation replay](replay.py) · [Policy](engine/city_policy.py) · [中文复现说明](#中文复现说明)
-
-The evaluation contains 384 distinct missions and 4,352 runs on four synthetic urban grids. Each mission fixes its initial positions, released orders, movement disturbances and feedback schedule across policies. A and B contain 256 missions with seven configurations each. C contains 128 independent missions with 20 configurations each, including the exploratory crossed ablation. Serial timing repeats are stored separately.
-
-## Recompute the estimates
-
-Use Python 3.10 in a clean virtual environment. The recorded environment used CPython 3.10.11 on Windows. Run the commands below in the repository root after activating the environment. Keep assertions enabled and preserve file bytes when checking out the repository. The source integrity checks are sensitive to line-ending changes.
-
-```sh
-git clone https://github.com/hiiiyl/FSO-MAPD.git
-cd FSO-MAPD
-python -m venv .venv
-# Windows PowerShell
-.\.venv\Scripts\Activate.ps1
-# On Linux or macOS use source .venv/bin/activate instead.
-python -m pip install numpy==2.2.6 scipy==1.15.3
-python -B analyse.py
-```
-
-The offline check requires no simulator download. It checks the locked engine files, recomputes pairing and input hashes, reconciles the flat CSV with all raw records, validates order histories and reports the timing distributions. It prints external comparisons, deployment and map subsets, late-release counts, ablations and crossed effects. Redirect stdout to a local file to retain a report.
-
-| A and B | Completed | Mean deliveries per step | Gain of Fleet | Wins / ties / losses for Fleet |
-| --- | ---: | ---: | ---: | ---: |
-| Fleet | 34,248 | 0.86606 | — | — |
-| ALNS-16 | 32,124 | 0.81199 | 6.66% | 228 / 12 / 16 |
-| ALNS-64 | 32,107 | 0.81133 | 6.75% | 229 / 12 / 15 |
-
-Throughput is averaged over mission-specific rates. The relative gain is 100 times the ratio of mean rates minus 100. Counts by release time use pooled completions. Late releases account for 2,058 of 2,124 and 2,060 of 2,141 additional deliveries. The planned two-comparison intervals for the relative gains are [4.57%, 8.91%] and [4.64%, 9.02%]. Their lower endpoints fall below 5%.
-
-## Replay the simulations
-
-The simulator, four urban grids and experiment code are included in this checkout. Install the dependencies in the active environment. The commands below use the [bundled simulator](simulator/) regardless of the current directory or any previous simulator environment setting. No other repository or data download is needed.
-
-```sh
-python -m pip install -r requirements.txt
-python -B replay.py --structure
-python -B replay.py --smoke
-python -B replay.py --full --jobs 4
-```
-
-- `--structure` runs geometric, assignment and local score checks, including exhaustive enumeration on 2,000 synthetic configurations and 128 sampled urban configurations.
-- `--smoke` runs all 34 configurations across one seed from each of A, B and C (97000201, 98000201 and 99000201). Initial JIT compilation can take time.
-- `--full` rebuilds the 384 input records and runs every configuration. Set `--jobs` according to available CPU and memory. Start with one worker on a small machine.
-- To include order-by-order replays and sequential timing repeats, run `python -B replay.py --full --with-audits --jobs 4` instead of the last command. It also compares regenerated service records to the archive. Timings depend on hardware, load and compilation state.
-
-Each invocation writes to a fresh `replays/run-*/engine/results/` directory. The runner validates non-timing result fields including command digests. A mismatch stops the run. The offline analysis always reads the fixed archive under `data/`. All simulation workers use one numerical thread. The runner sets QUICK=1 and Q_VAC=1.
-
-## Data and implementation guide
-
-The unique flat-file key is `(seed, method)`. Each seed is `base + 100*c + j`, with bases 97000000, 98000000 and 99000000, operating condition c from 0 to 7 and replicate j from 0 to 15. The flat file includes deployment, map, demand, disturbances, fleet size n, duration h, releases, completions, throughput, priority sum, response sum, separation checks and violations. The raw records include pairing and command digests. Read a compressed JSONL file with Python's `gzip.open(path, "rt", encoding="utf-8")` and apply `json.loads` to each line.
-
-| Location | Content |
-| --- | --- |
-| `data/round3_inputs.jsonl.gz` | Mission seeds, initial conditions, map identifiers and input hashes |
-| `data/round3_{a,b}.jsonl.gz` | Fleet, ALNS and Budget64 on A and B |
-| `data/external_{a,b}.jsonl.gz` | Four additional comparisons on the same A and B seeds |
-| `data/round3_ablation.jsonl.gz` | Fleet and 11 assignment variants on C |
-| `data/round3_literature.jsonl.gz` | Four repeated comparisons and three movement variants on C |
-| `data/round3_cross.jsonl.gz` | Exploratory combination of FLocal and no_next, labelled FLocal+no_next in CSV |
-| `data/orders/{A,B}{0..7}.jsonl.gz` | Order releases and assignment histories for Fleet and the two ALNS budgets, 16 missions per file. Join by seed and order key. Null completion times indicate unfinished orders. |
-| `data/serial.json.gz` | Seven policies, eight A missions, 1,200 decision times in milliseconds per policy |
-| `engine/round3.json` | Final plan with source hashes. Earlier development and unsuccessful attempts are excluded from the reported samples. The plan was internal. |
-| `engine/src/reference_manifest.json` | Source revision and checksums. The replay uses the 39 entries under `experiments/simulator/`. The eight other historical tape entries are unused. |
-
-The two ALNS configurations revise the current matching with 16 or 64 iterations. Both share the movement planner and quota. Flow and MCA replace assignment without the quota. PIBT and Hindrance replace local move preferences under the common separation rule. The test imposes no shared time limit.
-
-| Method identifier | Interpretation |
-| --- | --- |
-| Fleet | Complete service-aware policy |
-| ALNS, Budget64 | ALNS-16, ALNS-64 |
-| flow, mca | Flow–Avg Waiting, marginal cost assignment |
-| pibt, hindrance | Distance preference, hindrance tie-break |
-| FLocal, FIndependent, FCurrent | Current trip and quota only, no competition from busy UAVs, no extra quota credit |
-| FNow, FStatic, FRegion | No residual order value, pre-withdrawal prices, no regional balance |
-| FTransfer, FDeadline, FGuard | Extra 16 ALNS iterations, no time or follow-up adjustment, current threshold only |
-| FLaunch, FRenew | No joint initial pairing, one later trip on long spans |
-| no_next, no_search, I | No next-step term, no refinement, individual progress score |
-
-The simulation entry points are `engine/batch.py` and `engine/context_arms.py`. Assignment variants inherit from the dispatcher in `engine/city_policy.py`. See `engine/initial.py`, `engine/frontier.py` and `engine/recovery.py` for joint departures and matching values. Movement scoring and accelerated implementations are under `engine/paper_motion.py`, `engine/quick_motion.py` and `engine/src/`. Historical protocol files in the engine are retained for exact source verification. Use the root commands for the final batches.
-
-The runner verifies all 35 simulator modules and four map inputs before each replay. See the [source and licence notes](simulator/README.md) for the input provenance. The original locked engine files retain their historical descriptions of external paths. The runner supplies the bundled path automatically.
-
-## 中文复现说明
-
-1. 推荐使用 Python 3.10.11。按上面的命令创建并激活虚拟环境。仅复核归档结果时，安装指定版本的 NumPy 和 SciPy，运行 `python -B analyse.py`。脚本会校验 384 个种子、4,352 条运行记录、逐单明细及独立计时，并复算主对照、分组和消融结果。
-2. 查看逐种子数据可直接打开 [per_seed.csv](data/per_seed.csv)。用种子和方法名联合定位单条记录。A、B 各含 128 个种子，每个种子运行 7 种策略。C 含 128 个独立种子，每个种子运行 20 种配置。计时重复不计入上述总数。
-3. 重跑仿真需安装 `requirements.txt` 的全部依赖，模拟器和四幅城市栅格均已随仓库提供，无需另行下载。依次运行 `python -B replay.py --structure`、`python -B replay.py --smoke` 和 `python -B replay.py --full --jobs 4`。如需同时重做逐单审计与串行计时，在完整复现命令中加入 `--with-audits`。
-4. 新结果写入独立的 `replays/` 子目录。脚本逐项核对非计时字段。实际耗时会随硬件和系统负载变化。若校验失败，请检查仓库内模拟器文件的完整性、依赖版本及文件换行符，保留断言并查阅首次报错的种子与方法。
+- [Assignment and quotas](mechanism_review/capacity.py), [independent valuation](mechanism_review/cohort.py), [price and credit specifications](mechanism_review/finalpolicy.py), [integer correction and joint pickup-time baseline](revision/policy.py).
+- [Restricted competition rule](mechanism_review/rival.py), [common-history policies](mechanism_review/crossover.py), [simultaneous-release solver](mechanism_review/compact.py).
+- [Motion and simulation](trc/engine.py), [through-pickup movement](mechanism_review/integrate.py), [event verification](mechanism_review/verify.py), [continuous separation](trc/verify.py). The [simulator inputs and licence](simulator/README.md) accompany the pinned dependency.
+- [Paired estimator](replication/verify_results.py) and [table reconstruction](replication/paper.py). The archive contains `seeds/`, per-run corrected results in `evidence/results/Q1_*.csv`, the T02 comparator in `P1Q.csv`, original backlog and command digests in `evidence/original.csv`, decision and service-stage records, timing observations and reference tables. Match records by panel, input ID and policy. Runs in different panels can share the same short input ID.

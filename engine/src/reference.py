@@ -1,4 +1,4 @@
-"""Read-only bridge to accepted RCSR-RHCR 046e98c; no upstream source is vendored."""
+"""Bridge to the pinned simulator and urban network inputs in simulator/."""
 import hashlib
 import json
 import os

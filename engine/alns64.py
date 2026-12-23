@@ -1,5 +1,8 @@
 """Adaptive large neighborhood search for one dispatch epoch."""
-from experiments import *
+import numpy as np
+from unittest.mock import patch
+from policy import ServiceAllocator
+import dispatch as d
 from prefixes_cost import conflict
 from numba import njit
 
@@ -80,4 +83,3 @@ class ALNS(ServiceAllocator):
         d_exchange=d.exchange
         with patch.object(d,'exchange',refine):
             return super().match(cost,p,drops,keys)
-

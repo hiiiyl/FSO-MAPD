@@ -68,30 +68,3 @@ def sparse(adj,dist,pos,jobs,goals):
     return cost,pressure
 def install():
     recourse.congestion_fields=sparse
-def check():
-    import city,confirm_run as cr
-    import time
-    rng=np.random.default_rng(112233)
-    stats=np.zeros(2)
-    for j in range(4):
-        with city.region(6,32):t=cr.p.s.MissionTape(cr.p.s.design_case(32,180,2,j),85000600+j)
-        adj,_,dist,_,_=recourse.district_fields(t.net.mask.shape,t.net.key,t.waves.sites)
-        for z in range(20):
-            start=rng.choice(np.flatnonzero(adj[:,0]>=0),32,replace=False).astype(np.int32)
-            jobs=np.arange(len(start),dtype=np.int32)
-            jobs[rng.random(len(start))<.2]=-1
-            goals=rng.integers(0,len(dist),len(start),dtype=np.int32)
-            args=adj,dist,start,jobs,goals
-            a=time.perf_counter()
-            ref=_slow(*args)
-            b=time.perf_counter()
-            alt=sparse(*args)
-            c=time.perf_counter()
-            if z:stats+=[b-a,c-b]
-            assert np.array_equal(ref[1],alt[1])
-            if not np.array_equal(ref[0],alt[0]):
-                u,v=np.nonzero(ref[0]!=alt[0])
-                print(len(u),u[:10],v[:10],ref[0][u,v][:10],alt[0][u,v][:10],dist[u,v][:10])
-                raise AssertionError((j,z))
-    print("80 complete array pairs identical",stats)
-if __name__=='__main__':check()

@@ -117,19 +117,3 @@ def tapes(p):
                 for name in p['levels']:
                     r=modify(base[name if name in LOADS+['0.60','0.80','1.40'] else '1.00'],name)
                     yield r,p['arms']
-
-def describe():
-    cells=[]
-    with environment_maps():
-        for m,mid in zip(MAPS+MNEW,sc.MIDS):
-            mask=layout(mid)
-            adj,_=graph_arrays(mask.shape,mask.tobytes())
-            deg=(adj[:,1:]>=0).sum(1)
-            free=np.flatnonzero(~mask.ravel())
-            lanes=handoff.lanes.lanes(mask.shape,mask.tobytes())
-            cells.append(dict(map=m,mid=mid,sha=sha(mask.tobytes()),free=len(free),largest=len(city.candidates(mid)[0]),
-                       mean_degree=mean(deg[free]),narrow=int((deg[free]<=2).sum()),tracks=len(lanes),
-                       max_track=max([len(v)-2 for v in lanes]+[0])))
-            put(OUT/'Maps'/(m+'.json'),dict(mask=mask.astype(int),lanes=lanes))
-    table(OUT/'Maps'/'networks.csv',cells)
-if __name__=='__main__':describe()

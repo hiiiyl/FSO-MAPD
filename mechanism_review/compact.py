@@ -86,14 +86,4 @@ def fast(cost,n,long,r,urgent,h,total):
 def context(r):
     with extension.context(r),patch.object(capacity,'seats',fast),patch.object(cohort,'seats',fast):yield
 
-def setup(key):
-    assert key=='K01'
-    p=extension.setup('X02')
-    p.update(ns='STRESS-R2-K01',custom='compact',focus='Dispatch@Gate',maps=external.MNEW,reps=8,
-           arms=['Dispatch@Gate','Budget64@Gate','SlotWide@Chain','Budget64@Chain'],
-           secondary=[['SlotWide@Chain','Budget64@Chain']],levels=['small','large'],
-           objective='Engineering validation of a polynomial simultaneous-release solver. Same two controllers, formulas, information, input law and safety filter. No new primary contrast, and no pooling with earlier timing or outcome studies.')
-    p['other']+=['extension']
-    p['attachments']+=['protocols/engineering.md']
-    return p
 def tapes(p):yield from external.tapes(p)

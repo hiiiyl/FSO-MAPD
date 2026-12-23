@@ -47,16 +47,4 @@ class TravelFloor(finalpolicy.SlotOwn):
         if len(a)==1:return capacity.SlotWide.finish(self,c,a,j)
         return super().finish(c,a,j)
 
-def setup(key):
-    assert key=='R01'
-    p=extension.setup('T02')
-    arms=['Duplicate@Gate','Rival@Gate','WithFloor@Gate','Dispatch@Gate',
-          'SlotOwn@Chain','TravelRival@Chain','TravelFloor@Chain','SlotWide@Chain']
-    p.update(arms=arms,ns='CONF-R2-R01',primary=[[arms[1],arms[0]],[arms[5],arms[4]]],focus=arms[3],
-         secondary=[[arms[i],arms[i-1]] for i in (2,3,6,7)]+[[arms[i],arms[i-3]] for i in (3,7)],
-         interactions=[],objective='Pure cost of competition between later aircraft for distinct orders at single-current decisions. New diagnostic family after T01. Two primary comparisons. Secondary path dependence and non-additive dynamics acknowledged.')
-    p['plugins']+=['rival']
-    p['other']+=['extension']
-    p['attachments']+=['protocols/rival.md']
-    return p
 def tapes(p):yield from panels.tapes(p)

@@ -1,0 +1,17 @@
+treatment,control,map,load,delta
+Rival@Gate,Duplicate@Gate,M0,1.00,1.77899305556
+Rival@Gate,Duplicate@Gate,M1,1.00,0.483854166667
+Rival@Gate,Duplicate@Gate,M2,1.00,0.653645833333
+Rival@Gate,Duplicate@Gate,M3,1.00,1.27447916667
+Rival@Gate,Duplicate@Gate,M0,1.20,0.626736111111
+Rival@Gate,Duplicate@Gate,M1,1.20,1.4359375
+Rival@Gate,Duplicate@Gate,M2,1.20,0.924652777778
+Rival@Gate,Duplicate@Gate,M3,1.20,0.697743055556
+TravelRival@Chain,SlotOwn@Chain,M0,1.00,0.9859375
+TravelRival@Chain,SlotOwn@Chain,M1,1.00,1.51076388889
+TravelRival@Chain,SlotOwn@Chain,M2,1.00,1.01545138889
+TravelRival@Chain,SlotOwn@Chain,M3,1.00,0.643923611111
+TravelRival@Chain,SlotOwn@Chain,M0,1.20,0.323263888889
+TravelRival@Chain,SlotOwn@Chain,M1,1.20,0.131944444444
+TravelRival@Chain,SlotOwn@Chain,M2,1.20,0.488368055556
+TravelRival@Chain,SlotOwn@Chain,M3,1.20,0.360416666667

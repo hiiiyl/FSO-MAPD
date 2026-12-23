@@ -202,4 +202,3 @@ class NoAccess(On):
     def __init__(self,owner):
         super().__init__(owner)
         self.fee=0.
-

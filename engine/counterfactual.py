@@ -202,7 +202,3 @@ def _test():
         for _ in range(200):
             exact(v,u,d)
         print('dense',n,m,s,'mean ms',round(5*(perf_counter()-start),4))
-
-
-if __name__=='__main__':
-    _test()

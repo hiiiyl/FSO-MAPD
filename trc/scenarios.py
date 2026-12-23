@@ -16,22 +16,6 @@ STREAMS=('init','arrivals','marks','od','exec','communication','search')
 def number(*parts):
     return int(sha('/'.join(map(str,(PREFIX,*parts))).encode())[:15],16)
 
-def settings():
-    old=list(archive('round3_inputs'))
-    assert max(x['h'] for x in old)*4==H and min(x['h'] for x in old)//4==W
-    rates={}
-    for m,mid in enumerate(MIDS):
-        num=den=0
-        for r in old:
-            if r['map_id']!=mid:continue
-            h,n=r['h'],r['n']
-            p=5 if r['rate']>.12 else 7
-            b=round(n*p*r['rate'])
-            assert n+b*((h-1)//p)==r['released']
-            num+=b*sum(t%p==0 for t in range(h//4,h))
-            den+=h-h//4
-        rates[f'M{m}']=num/den
-    return rates
 
 @lru_cache(None)
 def centre(mid):

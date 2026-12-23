@@ -8,7 +8,7 @@ from .io import *
 from .scenarios import build
 from .stations import Berths
 from .observer import instrument, spatial_row
-import batch, context_arms, trial, renew, flight, dispatch, recourse, paper_motion
+import batch, context_arms, trial, renew, flight, dispatch, recourse
 from workload import Stop
 from reference import track
 from geometry import actual_sweep
@@ -39,12 +39,8 @@ def run(r,policy,motion='J',station=False,legacy=None,observe=True):
     spatial=observe and r['suite']=='E2'
     geom=observe and r['suite']=='E3' and policy=='Fleet' and motion=='J'
     cls=batch.alloc(policy)
-    if motion in ('flow','mca'):
-        import importlib
-        dm=importlib.import_module(motion).Demand(public)
-    else:
-        dm=dispatch.FleetDemand(public)
-        dm.allocator=instrument(cls,state,spatial and policy=='Fleet')(dm)
+    dm=dispatch.FleetDemand(public)
+    dm.allocator=instrument(cls,state,spatial and policy=='Fleet')(dm)
     law=tape.case.truth
     berr=Berths() if station else None
     method={'J':fast_improve,'M':None,'I':option_improve}.get(motion,ORIGINAL)
@@ -80,9 +76,8 @@ def run(r,policy,motion='J',station=False,legacy=None,observe=True):
         st.enter_context(patch.object(renew,'choose',choose))
         if legacy is None:
             st.enter_context(patch.object(recourse,'stream',forecast))
-            if policy in ('Budget64','ALNS'):
-                import alns, alns64
-                mod=alns64 if policy=='Budget64' else alns
+            if policy == 'Budget64':
+                import alns64 as mod
                 original_search=mod.improve
                 st.enter_context(patch.object(mod,'improve',search))
         for t in range(h):
@@ -124,9 +119,9 @@ def run(r,policy,motion='J',station=False,legacy=None,observe=True):
                 debit={}
                 meta.update(stale=True,candidates=0,fallback=False)
             else:
-                fn=paper_motion.plan if motion in ('pibt','hindrance') else trial.plan
+                fn=trial.plan
                 dec=fn(tape.net,obs,view,law,ledger,'no-pooling',depth=2,samples=4,
-                    arm=motion if fn==paper_motion.plan else arm,log=log)
+                    arm=arm,log=log)
                 cmd,debit=dec.command,dec.debits
                 if berr and berr.hold:
                     cmd=tuple(None if i in berr.hold else q for i,q in enumerate(cmd))

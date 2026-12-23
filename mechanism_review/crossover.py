@@ -23,18 +23,4 @@ class OperationalSeparate(SlotControl):
 class OperationalJoint(OperationalSeparate):
     first_joint=False
 
-def setup(key):
-    assert key=='W01'
-    p=extension.setup('T02')
-    arms=['Dispatch@Gate','ToSeparate@Gate','ToJoint@Gate','Duplicate@Gate',
-          'SlotWide@Chain','OperationalSeparate@Chain','OperationalJoint@Chain','SlotOwn@Chain']
-    pairs=[arms[j:j+2] for j in (0,2,4,6)]
-    p.update(arms=arms,ns='CONF-R2-W01',primary=pairs,focus=arms[0],
-         secondary=[[arms[0],arms[3]],[arms[4],arms[7]]],
-         interactions=[arms[:4],arms[4:]],boundary=180,
-         objective='Permanent switch of completion rule after matched history. Four separate primary effects after step 180. No pooling with earlier studies.')
-    p['plugins']+=['crossover']
-    p['other']+=['extension']
-    p['attachments']+=['protocols/crossover.md']
-    return p
 def tapes(p):yield from panels.tapes(p)

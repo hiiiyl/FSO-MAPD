@@ -297,12 +297,3 @@ def diagnose(args, actual_action, motion, snapshot=False):
     except Exception as exc:
         path = _counterexample("live", args, actual=actual_action, motion=motion, error=str(exc))
         raise AssertionError(f"Replay E3 failure from {path}") from exc
-
-
-def main():
-    from .geometry_stress import validate
-    return validate()
-
-
-if __name__ == "__main__":
-    main()
